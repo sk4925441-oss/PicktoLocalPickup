@@ -1,0 +1,129 @@
+﻿
+@page
+@model PicktoLocalPickup.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-form">
+
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <div class="brand-name">
+                    <h2>Pickto<span>.</span></h2>
+                    <small>LOCAL PICKUP</small>
+                </div>
+            </div>
+
+            <div class="heading">
+                <span class="tag">WELCOME BACK</span>
+                <h1>Login to your <span>account.</span></h1>
+                <p>Enter your mobile number and PIN to continue.</p>
+            </div>
+
+            <form method="post">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <p class="text-danger">@Model.Message</p>
+                }
+
+                <div class="form-group">
+                    <label asp-for="MobileNumber">Mobile Number</label>
+                    <div class="input-box">
+                        <span class="input-icon">📱</span>
+                        <span class="country-code">IN +91</span>
+                        <input asp-for="MobileNumber" type="tel"
+                               placeholder="Enter 10-digit number"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               inputmode="numeric"
+                               autocomplete="tel-national"
+                               required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Pin">4-Digit PIN</label>
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+                        <input asp-for="Pin" type="password"
+                               placeholder="Enter your 4-digit PIN"
+                               maxlength="4"
+                               pattern="[0-9]{4}"
+                               inputmode="numeric"
+                               required />
+                        <button type="button" class="toggle-pin"
+                                onclick="togglePassword('Pin', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="switch-link" style="text-align:right; margin-top:0;">
+                    <a asp-page="/ForgotPin">Forgot PIN?</a>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    Login <span>→</span>
+                </button>
+
+                <div class="switch-link">
+                    Don't have an account?
+                    <a asp-page="/Register">Create Account</a>
+                </div>
+
+                <div class="footer-text">
+                    <span>© 2026 Pickto Local Pickup</span>
+                    <span>Secure Access</span>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="side-content">
+            <div class="side-badge">YOUR LOCAL PICKUP PARTNER</div>
+            <h2>Welcome <span>back.</span></h2>
+            <p>
+                Your local pickup experience is just one step away.
+                Login securely and enjoy a simple, convenient experience.
+            </p>
+
+            <div class="side-feature">
+                <span>✓</span> Quick & Easy Login
+            </div>
+            <div class="side-feature">
+                <span>✓</span> Secure PIN-Based Access
+            </div>
+            <div class="side-feature">
+                <span>✓</span> Convenient Local Experience
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword(id, button) {
+            const input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.innerText = "Hide";
+            } else {
+                input.type = "password";
+                button.innerText = "Show";
+            }
+        }
+    </script>
+}
