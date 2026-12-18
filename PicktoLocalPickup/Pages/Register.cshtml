@@ -1,0 +1,172 @@
+﻿@page
+@model PicktoLocalPickup.Pages.RegisterModel
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <div class="auth-form">
+
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <div class="brand-name">
+                    <h2>Pickto<span>.</span></h2>
+                    <small>LOCAL PICKUP</small>
+                </div>
+            </div>
+
+            <div class="heading">
+                <span class="tag">WELCOME TO PICKTO</span>
+                <h1>Create your account<span>.</span></h1>
+                <p>Join us today and enjoy a simple, convenient local pickup experience.</p>
+            </div>
+
+            <form method="post" onsubmit="return validateRegistration(event)">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <p class="text-danger">@Model.Message</p>
+                }
+
+                <div class="form-group">
+                    <label asp-for="FullName">Full Name</label>
+                    <div class="input-box">
+                        <span class="input-icon">👤</span>
+                        <input asp-for="FullName" type="text"
+                               placeholder="Enter your full name"
+                               autocomplete="name" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MobileNumber">Mobile Number</label>
+                    <div class="input-box phone-box">
+                        <span class="country-code">🇮🇳 +91</span>
+                        <input asp-for="MobileNumber" type="tel"
+                               placeholder="Enter 10-digit number"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               inputmode="numeric"
+                               autocomplete="tel-national" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Pin">Create 4-Digit PIN</label>
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+                        <input asp-for="Pin" type="password"
+                               placeholder="Enter 4-digit PIN"
+                               maxlength="4"
+                               pattern="[0-9]{4}"
+                               inputmode="numeric" required />
+                        <button type="button" class="toggle-pin"
+                                onclick="togglePassword('Pin', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPin">Confirm PIN</label>
+                    <div class="input-box">
+                        <span class="input-icon">🔐</span>
+                        <input type="password" id="confirmPin"
+                               name="ConfirmPin"
+                               placeholder="Confirm your PIN"
+                               maxlength="4"
+                               pattern="[0-9]{4}"
+                               inputmode="numeric" required />
+                        <button type="button" class="toggle-pin"
+                                onclick="togglePassword('confirmPin', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" required />
+                    <label for="terms">I agree to the Terms & Conditions</label>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    Create Account <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="switch-link">
+                Already have an account?
+                <a asp-page="/Login">Login here</a>
+            </div>
+
+            <div class="footer-text">
+                <span>● Secure Experience</span>
+                <p>© 2026 Pickto Local Pickup</p>
+            </div>
+
+        </div>
+
+        <div class="side-content">
+
+            <div class="side-badge">YOUR LOCAL PICKUP PARTNER</div>
+
+            <h2>Pickup made<br />simple<span>.</span></h2>
+
+            <p>
+                A smarter way to connect with your local
+                pickup experience. Simple, convenient and reliable.
+            </p>
+
+            <div class="side-feature">
+                <span>✓</span> Quick & Easy Registration
+            </div>
+
+            <div class="side-feature">
+                <span>✓</span> Secure PIN-Based Access
+            </div>
+
+            <div class="side-feature">
+                <span>✓</span> Convenient Local Experience
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const input = document.getElementById(id);
+
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "Hide";
+        } else {
+            input.type = "password";
+            button.textContent = "Show";
+        }
+    }
+
+    function validateRegistration(event) {
+        const pin = document.getElementById("Pin").value;
+        const confirmPin = document.getElementById("confirmPin").value;
+
+        if (pin !== confirmPin) {
+            event.preventDefault();
+            alert("PIN and Confirm PIN do not match!");
+            return false;
+        }
+
+        return true;
+    }
+</script>
